@@ -1,0 +1,28 @@
+{
+  "fanyes": {
+    "NordvikDeathbound": "2026-12-26T20:04:51.000000Z"
+  },
+  "northlight": {
+    "AdvancedWard": "2026-11-17T00:07:14.000000Z",
+    "Gemwright": "2026-12-25T18:51:07.000000Z",
+    "JackCraft": "2026-12-26T21:07:13.000000Z",
+    "Northlight": "2026-12-08T15:21:11.000000Z",
+    "Overrun": "2026-12-11T00:37:48.000000Z",
+    "ValheimCelShading": "2026-12-09T17:30:35.000000Z",
+    "ValheimLocationRestorer": "2026-12-08T15:20:59.000000Z",
+    "WagonsAndMounts": "2026-12-10T16:57:45.000000Z",
+    "WhisperArsenal": "2026-12-23T04:28:44.000000Z",
+    "WhisperOfTheWorld": "2026-12-08T15:20:42.000000Z"
+  },
+  "rootsweapons": {
+    "ArmasRunicas": "2026-12-27T03:59:48.000000Z"
+  },
+  "tas": {
+    "NordvikBalanceManager": "2026-12-27T20:27:54.000000Z",
+    "NordvikBattlePass": "2026-12-28T11:53:58.000000Z",
+    "NordvikEventos": "2026-12-24T18:28:08.000000Z",
+    "NordvikExtras": "2026-12-27T23:41:47.000000Z",
+    "NordvikMage": "2026-12-24T15:46:05.000000Z",
+    "NordvikPrison": "2026-12-28T14:46:10.000000Z"
+  }
+}
