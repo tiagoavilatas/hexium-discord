@@ -10,3 +10,4 @@ TAS
 Fanyes
 Northlight
 RootsWeapons
+HUNTER
