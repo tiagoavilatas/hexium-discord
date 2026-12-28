@@ -2,11 +2,15 @@ name: Hexium para Discord
 
 on:
   schedule:
-    - cron: "4,19,34,49 * * * *" # a cada 15 minutos
+    - cron: "4-59/10 * * * *" # a cada 10 minutos
   workflow_dispatch:
     inputs:
       teste:
         description: "Enviar só uma mensagem de teste"
+        type: boolean
+        default: false
+      todos:
+        description: "Postar todos os mods atuais dos autores"
         type: boolean
         default: false
 
@@ -25,7 +29,7 @@ jobs:
       - name: Verificar mods
         env:
           DISCORD_WEBHOOK_URL: ${{ secrets.DISCORD_WEBHOOK_URL }}
-        run: python3 hexium_discord.py ${{ inputs.teste && '--teste' || '' }}
+        run: python3 hexium_discord.py ${{ inputs.teste && '--teste' || inputs.todos && '--todos' || '' }}
       - name: Salvar estado
         if: always()
         run: |

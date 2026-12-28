@@ -3,6 +3,7 @@
 Uso:
   python hexium_discord.py           verifica e posta as novidades
   python hexium_discord.py --teste   posta o mod mais recente dos seus autores
+  python hexium_discord.py --todos   posta a versão atual de todos os mods deles
 
 A URL do webhook vem da variável de ambiente DISCORD_WEBHOOK_URL.
 Os autores vêm de autores.txt. Não precisa instalar nada além do Python 3.9+.
@@ -48,7 +49,7 @@ def ultima_versao(mod):
     return max(mod["versions"], key=lambda v: v["date_created"])
 
 
-def montar_mensagem(mod, versao, novo):
+def montar_mensagem(mod, versao, novo, rotulo=None):
     embed = {
         "author": {"name": mod["owner"]},
         "title": f"{mod['name'].replace('_', ' ')} {versao['version_number']}"[:256],
@@ -56,7 +57,7 @@ def montar_mensagem(mod, versao, novo):
         "description": (versao.get("description") or "")[:2000],
         "color": VERDE if novo else AZUL,
         "timestamp": versao["date_created"],
-        "footer": {"text": "Hexium • " + ("Novo mod" if novo else "Atualização")},
+        "footer": {"text": "Hexium • " + (rotulo or ("Novo mod" if novo else "Atualização"))},
     }
     if versao.get("icon"):
         embed["thumbnail"] = {"url": versao["icon"]}
@@ -137,18 +138,27 @@ def main():
         print(f"Acompanhando {autores[chave]} ({len(estado[chave])} mods).")
     salvar_estado(estado)
 
-    enviados = 0
-    for mod, versao in mods:
-        vistos = estado[mod["owner"].lower()]
-        anterior = vistos.get(mod["name"])
-        if anterior is not None and versao["date_created"] <= anterior:
+    # Cada item: (mod, versão, é mod novo?, rótulo)
+    fila = []
+    for mod, ultima in mods:
+        if "--todos" in sys.argv:
+            fila.append((mod, ultima, False, "Já publicado"))
             continue
-        postar(webhook, montar_mensagem(mod, versao, novo=anterior is None))
-        vistos[mod["name"]] = versao["date_created"]
+        anterior = estado[mod["owner"].lower()].get(mod["name"])
+        novas = [v for v in mod["versions"] if anterior is None or v["date_created"] > anterior]
+        novas.sort(key=lambda v: v["date_created"])
+        for i, versao in enumerate(novas):
+            fila.append((mod, versao, anterior is None and i == 0, None))
+    fila.sort(key=lambda item: item[1]["date_created"])
+
+    enviados = 0
+    for mod, versao, novo, rotulo in fila:
+        postar(webhook, montar_mensagem(mod, versao, novo, rotulo))
+        estado[mod["owner"].lower()][mod["name"]] = versao["date_created"]
         salvar_estado(estado)  # a cada envio, para não repetir se algo falhar
         enviados += 1
         print(f"Postado: {mod['full_name']} {versao['version_number']}")
-    print(f"{enviados} novidade(s) postada(s).")
+    print(f"{enviados} publicação(ões) postada(s).")
 
 
 if __name__ == "__main__":

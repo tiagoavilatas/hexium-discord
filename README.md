@@ -1,6 +1,6 @@
 # hexium-discord
 
-Avisa num canal do Discord quando autores escolhidos publicam mods de Valheim no [Hexium](https://valheim.hexium.gg/). Roda a cada 15 minutos no GitHub Actions.
+Avisa num canal do Discord quando autores escolhidos publicam mods de Valheim no [Hexium](https://valheim.hexium.gg/). Roda a cada 10 minutos no GitHub Actions.
 
 ## Configuração
 
@@ -9,6 +9,6 @@ Avisa num canal do Discord quando autores escolhidos publicam mods de Valheim no
 3. Edite o `autores.txt`: só o nome do autor, um por linha. Tudo que ele postar, mod novo ou atualização, aparece no canal.
 4. Em *Actions → Hexium para Discord → Run workflow*, marque a opção de teste e execute.
 
-Ao entrar na lista, os mods que o autor já tem são só registrados; os avisos começam na próxima publicação.
+Ao entrar na lista, os mods que o autor já tem são só registrados; os avisos começam na próxima publicação. Para postar também os que já existem, execute o workflow com a opção "Postar todos os mods atuais dos autores".
 
 O `estado.json` é criado automaticamente e guarda o que já foi visto. Não o apague.
