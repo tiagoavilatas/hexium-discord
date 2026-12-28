@@ -1,7 +1,8 @@
-# Autores que serão acompanhados: um por linha.
-# Use o nome como aparece no link do mod:
-#   https://valheim.hexium.gg/mods/Azumatt/AzuClock  ->  Azumatt
-# Linhas que começam com # são ignoradas. Maiúsculas/minúsculas não importam.
+# Escreva só o NOME DO AUTOR, um por linha. Não coloque nomes de mods.
+# Tudo que o autor postar (mod novo ou atualização) aparece no canal.
 #
-# Apague o "# " do exemplo abaixo ou escreva os seus:
-# Azumatt
+# Exemplo (sem o # na frente):
+#   Azumatt
+#   OdinPlus
+#
+# Seus autores, abaixo desta linha:
