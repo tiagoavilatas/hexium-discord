@@ -6,3 +6,7 @@
 #   OdinPlus
 #
 # Seus autores, abaixo desta linha:
+TAS
+Fanyes
+Northlight
+RootsWeapons
