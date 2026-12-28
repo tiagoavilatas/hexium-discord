@@ -1,0 +1,7 @@
+# Autores que serão acompanhados: um por linha.
+# Use o nome como aparece no link do mod:
+#   https://valheim.hexium.gg/mods/Azumatt/AzuClock  ->  Azumatt
+# Linhas que começam com # são ignoradas. Maiúsculas/minúsculas não importam.
+#
+# Apague o "# " do exemplo abaixo ou escreva os seus:
+# Azumatt

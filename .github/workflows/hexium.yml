@@ -1,0 +1,39 @@
+name: Hexium para Discord
+
+on:
+  schedule:
+    - cron: "17,47 * * * *" # a cada 30 minutos
+  workflow_dispatch:
+    inputs:
+      teste:
+        description: "Enviar só uma mensagem de teste"
+        type: boolean
+        default: false
+
+permissions:
+  contents: write # para salvar o estado.json
+
+concurrency:
+  group: hexium-discord
+
+jobs:
+  verificar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - name: Verificar mods
+        env:
+          DISCORD_WEBHOOK_URL: ${{ secrets.DISCORD_WEBHOOK_URL }}
+        run: python3 hexium_discord.py ${{ inputs.teste && '--teste' || '' }}
+      - name: Salvar estado
+        if: always()
+        run: |
+          [ -f estado.json ] || exit 0
+          git add estado.json
+          git diff --cached --quiet && exit 0
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "Atualiza estado"
+          git pull --rebase
+          git push
