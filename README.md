@@ -1,6 +1,6 @@
 # hexium-discord
 
-Avisa num canal do Discord quando autores escolhidos publicam mods de Valheim no [Hexium](https://valheim.hexium.gg/). Roda a cada 30 minutos no GitHub Actions.
+Avisa num canal do Discord quando autores escolhidos publicam mods de Valheim no [Hexium](https://valheim.hexium.gg/). Roda a cada 15 minutos no GitHub Actions.
 
 ## Configuração
 
